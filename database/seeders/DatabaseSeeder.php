@@ -12,8 +12,8 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             LetterCategorySeeder::class,
-            // Hari 2: LetterTypeSeeder (surat izin sakit)
-            // Hari 4: sembilan surat lainnya
+            LetterTypeSeeder::class,
+            // Hari 4: sembilan surat lain ditambahkan lewat LetterTypeSeeder::DEFINITIONS
         ]);
     }
 }

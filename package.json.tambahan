@@ -1,0 +1,7 @@
+// Tambahkan ke bagian "scripts" di package.json:
+"test:js": "node --test \"tests/js/*.test.mjs\""
+
+// Perintah (axios dan bootstrap.js bawaan Laravel tidak dipakai lagi):
+//   npm install -D @tailwindcss/typography
+//   npm uninstall axios
+//   rm resources/js/bootstrap.js

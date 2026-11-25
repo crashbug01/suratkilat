@@ -16,6 +16,12 @@ class LetterCategory extends Model
 
     protected $fillable = ['name', 'slug', 'description', 'sort_order'];
 
+    /** URL memakai slug: /kategori/surat-izin. */
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
     /** @return HasMany<LetterType, $this> */
     public function letterTypes(): HasMany
     {

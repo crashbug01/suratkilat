@@ -6,6 +6,7 @@ namespace App\Models;
 
 use Database\Factories\LetterTypeFactory;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -41,6 +42,12 @@ class LetterType extends Model
         ];
     }
 
+    /** URL memakai slug: /surat-izin-sakit. */
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
     /**
      * @param  Builder<LetterType>  $query
      * @return Builder<LetterType>
@@ -48,6 +55,36 @@ class LetterType extends Model
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('is_published', true);
+    }
+
+    /**
+     * Surat terkait untuk tautan internal (PRD 11.1): lebih dulu dari kategori yang sama, lalu
+     * dilengkapi dari kategori lain. Urutan tetap (judul) agar hasilnya stabil dan bisa di-cache.
+     *
+     * @return Collection<int, LetterType>
+     */
+    public function relatedLetters(int $limit = 4): Collection
+    {
+        $same = static::query()
+            ->published()
+            ->where('category_id', $this->category_id)
+            ->whereKeyNot($this->getKey())
+            ->orderBy('title')
+            ->limit($limit)
+            ->get();
+
+        if ($same->count() >= $limit) {
+            return $same;
+        }
+
+        $others = static::query()
+            ->published()
+            ->where('category_id', '!=', $this->category_id)
+            ->orderBy('title')
+            ->limit($limit - $same->count())
+            ->get();
+
+        return $same->concat($others)->values();
     }
 
     /** @return BelongsTo<LetterCategory, $this> */
