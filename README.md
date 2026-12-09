@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/assets/banner.png" width="100%" alt="SuratKilat: pembuat surat resmi berbahasa Indonesia"></p>
+<p align="center"><img src="docs/assets/banner.svg" width="100%" alt="SuratKilat: pembuat surat resmi berbahasa Indonesia"></p>
 
 <p align="center">
 <a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
@@ -41,11 +41,11 @@ Proyek ini juga dirancang sebagai contoh aplikasi Laravel yang utuh: dari pemode
 
 ### Daftar surat yang tersedia
 
-| Kategori | Jenis surat |
-|---|---|
-| Surat Izin | Izin Sakit, Izin Tidak Masuk Sekolah, Izin Tidak Masuk Kerja |
+| Kategori                   | Jenis surat                                                                 |
+| -------------------------- | --------------------------------------------------------------------------- |
+| Surat Izin                 | Izin Sakit, Izin Tidak Masuk Sekolah, Izin Tidak Masuk Kerja                |
 | Surat Pekerjaan dan Magang | Lamaran Kerja, Pengunduran Diri, Permohonan Cuti, Pengajuan Magang atau PKL |
-| Surat Administrasi | Surat Kuasa, Surat Pernyataan, Surat Keterangan Domisili |
+| Surat Administrasi         | Surat Kuasa, Surat Pernyataan, Surat Keterangan Domisili                    |
 
 Contoh hasil PDF untuk setiap surat ada di [`docs/contoh-hasil`](docs/contoh-hasil), jadi hasil akhirnya bisa dilihat tanpa menjalankan aplikasi.
 
@@ -60,17 +60,17 @@ Surat yang dihasilkan adalah contoh dan alat bantu penyusunan format. Setiap ins
 
 ## Stack dan teknologi
 
-| Lapisan | Pilihan |
-|---|---|
-| Bahasa dan framework | PHP 8.3 atau lebih baru, Laravel 13 |
-| Antarmuka dinamis | Livewire 4 dan Alpine.js |
-| Tampilan | Blade, Tailwind CSS v4, daisyUI v5 (tema kustom), font Instrument Sans |
-| Build frontend | Vite 8 |
-| Ekspor PDF | `barryvdh/laravel-dompdf` |
-| Basis data | SQLite (lokal dan CI), skema portabel ke basis data lain |
-| Pengujian | Pest 4, Playwright, axe-core, Lighthouse CI, `node --test` |
-| Kualitas kode | Laravel Pint, Larastan (PHPStan level 5), `declare(strict_types=1)` di seluruh kode aplikasi |
-| CI | GitHub Actions |
+| Lapisan              | Pilihan                                                                                      |
+| -------------------- | -------------------------------------------------------------------------------------------- |
+| Bahasa dan framework | PHP 8.3 atau lebih baru, Laravel 13                                                          |
+| Antarmuka dinamis    | Livewire 4 dan Alpine.js                                                                     |
+| Tampilan             | Blade, Tailwind CSS v4, daisyUI v5 (tema kustom), font Instrument Sans                       |
+| Build frontend       | Vite 8                                                                                       |
+| Ekspor PDF           | `barryvdh/laravel-dompdf`                                                                    |
+| Basis data           | SQLite (lokal dan CI), skema portabel ke basis data lain                                     |
+| Pengujian            | Pest 4, Playwright, axe-core, Lighthouse CI, `node --test`                                   |
+| Kualitas kode        | Laravel Pint, Larastan (PHPStan level 5), `declare(strict_types=1)` di seluruh kode aplikasi |
+| CI                   | GitHub Actions                                                                               |
 
 ## Keputusan teknis yang layak dilihat
 
@@ -162,16 +162,16 @@ php artisan pages:flush        # kosongkan cache halaman publik
 
 Salinan contoh ada di `.env.example` (lokal) dan `.env.production.example` (produksi). Pengaturan yang paling relevan:
 
-| Variabel | Fungsi |
-|---|---|
+| Variabel                                        | Fungsi                                                                        |
+| ----------------------------------------------- | ----------------------------------------------------------------------------- |
 | `SITE_NAME`, `SITE_OWNER`, `SITE_CONTACT_EMAIL` | Identitas situs yang tampil di halaman Tentang, Kontak, dan Kebijakan Privasi |
-| `SITE_COOKIE_BANNER` | Mengaktifkan banner persetujuan cookie |
-| `SITE_LOG_RETENTION_DAYS` | Lama log disimpan, dikutip di Kebijakan Privasi |
-| `ADSENSE_CLIENT`, `ADSENSE_SLOT_CONTENT` | ID iklan; kosong berarti tidak ada iklan sama sekali |
-| `GA4_ID` | ID analitik; hanya dimuat setelah pengunjung menyetujui |
-| `PAGE_CACHE`, `PAGE_CACHE_TTL` | Cache halaman penuh (mati secara bawaan, aktifkan di produksi) |
-| `CSP_MODE` | `off`, `report-only`, atau `enforce` |
-| `HSTS_ENABLED`, `HSTS_MAX_AGE` | Pengaturan HSTS |
+| `SITE_COOKIE_BANNER`                            | Mengaktifkan banner persetujuan cookie                                        |
+| `SITE_LOG_RETENTION_DAYS`                       | Lama log disimpan, dikutip di Kebijakan Privasi                               |
+| `ADSENSE_CLIENT`, `ADSENSE_SLOT_CONTENT`        | ID iklan; kosong berarti tidak ada iklan sama sekali                          |
+| `GA4_ID`                                        | ID analitik; hanya dimuat setelah pengunjung menyetujui                       |
+| `PAGE_CACHE`, `PAGE_CACHE_TTL`                  | Cache halaman penuh (mati secara bawaan, aktifkan di produksi)                |
+| `CSP_MODE`                                      | `off`, `report-only`, atau `enforce`                                          |
+| `HSTS_ENABLED`, `HSTS_MAX_AGE`                  | Pengaturan HSTS                                                               |
 
 Contoh konfigurasi Nginx tersedia di [`docs/server/nginx.conf.contoh`](docs/server/nginx.conf.contoh). Di belakang Cloudflare atau proxy lain, atur trusted proxies agar pembatasan laju membaca IP pengunjung yang benar.
 
