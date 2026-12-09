@@ -204,7 +204,7 @@ Seeder akan menolak template yang memakai kunci yang tidak ada di skema, sehingg
 
 ## Pengembang
 
-Dikembangkan oleh Prima.
+Dikembangkan oleh Muhammad Prima Saifullah.
 
 ## Lisensi
 
