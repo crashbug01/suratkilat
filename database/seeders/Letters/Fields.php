@@ -11,9 +11,9 @@ namespace Database\Seeders\Letters;
 final class Fields
 {
     /** @return array<string, mixed> */
-    public static function text(string $key, string $label, bool $required = false, ?string $placeholder = null, ?string $help = null, int $max = 100, ?string $extraRules = null): array
+    public static function text(string $key, string $label, bool $required = false, ?string $placeholder = null, ?string $help = null, int $max = 100, ?string $extraRules = null, ?string $autocomplete = null): array
     {
-        return self::make($key, $label, 'text', self::rules($required, 'max:'.$max, $extraRules), $placeholder, $help);
+        return self::make($key, $label, 'text', self::rules($required, 'max:'.$max, $extraRules), $placeholder, $help, null, $autocomplete);
     }
 
     /** @return array<string, mixed> */
@@ -23,9 +23,9 @@ final class Fields
     }
 
     /** @return array<string, mixed> */
-    public static function date(string $key, string $label, bool $required = false, ?string $default = null, ?string $help = null, ?string $extraRules = null): array
+    public static function date(string $key, string $label, bool $required = false, ?string $default = null, ?string $help = null, ?string $extraRules = null, ?string $autocomplete = null): array
     {
-        return self::make($key, $label, 'date', self::rules($required, null, $extraRules), null, $help, $default);
+        return self::make($key, $label, 'date', self::rules($required, null, $extraRules), null, $help, $default, $autocomplete);
     }
 
     /**
@@ -70,7 +70,7 @@ final class Fields
     }
 
     /** @return array<string, mixed> */
-    private static function make(string $key, string $label, string $type, string $rules, ?string $placeholder, ?string $help, ?string $default = null): array
+    private static function make(string $key, string $label, string $type, string $rules, ?string $placeholder, ?string $help, ?string $default = null, ?string $autocomplete = null): array
     {
         return array_filter([
             'key' => $key,
@@ -80,6 +80,7 @@ final class Fields
             'placeholder' => $placeholder,
             'help' => $help,
             'default' => $default,
+            'autocomplete' => $autocomplete,
         ], fn ($value) => $value !== null && $value !== '');
     }
 

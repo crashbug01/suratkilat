@@ -7,7 +7,7 @@
             Kembali di browser agar isian Anda masih terlihat.
         </p>
         <div class="mt-8 flex flex-wrap justify-center gap-3">
-            <button type="button" class="btn btn-primary min-h-11" onclick="history.back()">Kembali ke formulir</button>
+            <button type="button" class="btn btn-primary min-h-11" data-action="history-back">Kembali ke formulir</button>
             <a href="{{ route('home') }}" class="btn btn-ghost min-h-11">Ke beranda</a>
         </div>
     </div>

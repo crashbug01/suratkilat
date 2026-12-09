@@ -1,7 +1,11 @@
 @php
     // Footer tampil juga di halaman galat; jangan sampai kegagalan database memperparahnya.
     try {
-        $footerCategories = \App\Models\LetterCategory::query()->orderBy('sort_order')->get(['name', 'slug']);
+        $footerCategories = app(\App\Services\Performance\PageCache::class)->remember(
+            'footer.categories',
+            (int) config('performance.fragment_ttl'),
+            fn () => \App\Models\LetterCategory::query()->orderBy('sort_order')->get(['name', 'slug']),
+        );
     } catch (\Throwable) {
         $footerCategories = collect();
     }

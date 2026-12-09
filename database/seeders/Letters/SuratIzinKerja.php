@@ -19,7 +19,7 @@ final class SuratIzinKerja implements LetterDefinition
             'field_schema' => ['fields' => [
                 ...Fields::placeAndDate(),
                 ...Fields::recipient('Contoh: Bapak/Ibu Manajer HRD', true, 'Nama perusahaan'),
-                Fields::text('nama', 'Nama lengkap', true, 'Contoh: Andi Pratama'),
+                Fields::text('nama', 'Nama lengkap', true, 'Contoh: Andi Pratama', autocomplete: 'name'),
                 Fields::text('jabatan', 'Jabatan', true, 'Contoh: Staf Administrasi'),
                 Fields::text('divisi', 'Divisi atau departemen', false, 'Contoh: Keuangan', 'Boleh dikosongkan.'),
                 Fields::text('alasan', 'Alasan izin', true, 'Contoh: menghadiri pernikahan saudara kandung', 'Tulis dengan huruf kecil, melanjutkan kalimat "karena ...".', 150),

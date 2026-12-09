@@ -7,6 +7,7 @@ namespace Database\Seeders;
 use App\Models\LetterCategory;
 use App\Models\LetterType;
 use App\Services\Letter\LetterRenderer;
+use App\Services\Performance\PageCache;
 use Database\Seeders\Letters\LetterDefinition;
 use Database\Seeders\Letters\SuratIzinKerja;
 use Database\Seeders\Letters\SuratIzinSakit;
@@ -42,7 +43,7 @@ class LetterTypeSeeder extends Seeder
         SuratPengajuanMagang::class,
     ];
 
-    public function run(LetterRenderer $renderer): void
+    public function run(LetterRenderer $renderer, PageCache $cache): void
     {
         foreach (self::DEFINITIONS as $class) {
             /** @var array<string, mixed> $definition */
@@ -83,6 +84,9 @@ class LetterTypeSeeder extends Seeder
                 $type->faqs()->create($faq + ['sort_order' => $index + 1]);
             }
         }
+
+        // Konten berubah: kosongkan cache halaman, sitemap, footer, dan panduan.
+        $cache->flush();
     }
 
     /**

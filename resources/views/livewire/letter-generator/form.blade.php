@@ -1,4 +1,4 @@
-<h2 class="text-lg font-semibold">Isi data surat</h2>
+<h2 id="judul-formulir" class="text-lg font-semibold">Isi data surat</h2>
 <p class="mb-4 mt-1 text-sm text-base-content/70">
     Kolom bertanda <span class="text-error" aria-hidden="true">*</span><span class="sr-only">bintang</span> wajib diisi.
     Isian Anda tidak disimpan di server.

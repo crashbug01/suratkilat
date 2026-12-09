@@ -25,5 +25,41 @@ final readonly class FieldDefinition
         public ?string $help,
         public ?string $placeholder,
         public array $options,
+        public ?string $autocomplete = null,
     ) {}
+
+    /** Batas panjang dari aturan "max:N" untuk atribut maxlength (hanya teks dan textarea). */
+    public function maxLength(): ?int
+    {
+        if (! in_array($this->type, [FieldType::Text, FieldType::Textarea], true)) {
+            return null;
+        }
+
+        foreach ($this->rules as $rule) {
+            if (preg_match('/^max:(\d+)$/', $rule, $matches) === 1) {
+                return (int) $matches[1];
+            }
+        }
+
+        return null;
+    }
+
+    /** Petunjuk papan ketik di ponsel: email, numeric (digits), atau tel. */
+    public function inputMode(): ?string
+    {
+        if ($this->type !== FieldType::Text) {
+            return null;
+        }
+
+        foreach ($this->rules as $rule) {
+            if ($rule === 'email') {
+                return 'email';
+            }
+            if (str_starts_with($rule, 'digits:') || $rule === 'integer') {
+                return 'numeric';
+            }
+        }
+
+        return $this->autocomplete === 'tel' ? 'tel' : null;
+    }
 }

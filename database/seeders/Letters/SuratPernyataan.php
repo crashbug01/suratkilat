@@ -18,12 +18,12 @@ final class SuratPernyataan implements LetterDefinition
             'is_published' => true,
             'field_schema' => ['fields' => [
                 ...Fields::placeAndDate(),
-                Fields::text('nama', 'Nama lengkap', true, 'Contoh: Rina Maharani'),
+                Fields::text('nama', 'Nama lengkap', true, 'Contoh: Rina Maharani', autocomplete: 'name'),
                 Fields::nik('nik', 'NIK'),
                 Fields::text('tempat_lahir', 'Tempat lahir', true, 'Contoh: Bandung', null, 60),
-                Fields::date('tanggal_lahir', 'Tanggal lahir', true),
+                Fields::date('tanggal_lahir', 'Tanggal lahir', true, autocomplete: 'bday'),
                 Fields::text('pekerjaan', 'Pekerjaan', false, null, 'Boleh dikosongkan.'),
-                Fields::text('alamat', 'Alamat', true, 'Contoh: Jl. Mawar No. 3, Bandung', null, 150),
+                Fields::text('alamat', 'Alamat', true, 'Contoh: Jl. Mawar No. 3, Bandung', null, 150, autocomplete: 'street-address'),
                 Fields::textarea('isi_pernyataan', 'Isi pernyataan', true, 'Contoh: Bahwa seluruh dokumen yang saya serahkan untuk keperluan pendaftaran adalah benar dan sah.', 'Tulis pernyataan dengan jelas. Boleh lebih dari satu baris.', 1200),
             ]],
             'format_options' => [

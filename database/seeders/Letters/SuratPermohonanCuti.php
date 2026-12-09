@@ -19,7 +19,7 @@ final class SuratPermohonanCuti implements LetterDefinition
             'field_schema' => ['fields' => [
                 ...Fields::placeAndDate(),
                 ...Fields::recipient('Contoh: Bapak/Ibu Manajer HRD', true, 'Nama perusahaan atau instansi'),
-                Fields::text('nama', 'Nama lengkap', true, 'Contoh: Andi Pratama'),
+                Fields::text('nama', 'Nama lengkap', true, 'Contoh: Andi Pratama', autocomplete: 'name'),
                 Fields::text('jabatan', 'Jabatan', true, 'Contoh: Staf Administrasi'),
                 Fields::text('nomor_induk', 'NIP atau nomor induk karyawan', false, null, 'Boleh dikosongkan.', 30),
                 Fields::text('jenis_cuti', 'Jenis cuti', true, 'Contoh: cuti tahunan', 'Tulis dengan huruf kecil, misalnya cuti tahunan atau cuti melahirkan.', 60),

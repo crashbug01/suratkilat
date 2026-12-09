@@ -63,7 +63,7 @@
                 @endforeach
             </table>
         @else
-            <p class="mt-3 text-justify" style="white-space: pre-line">{{ $paragraph }}</p>
+            <p class="mt-3 whitespace-pre-line text-justify">{{ $paragraph }}</p>
         @endif
     @endforeach
 

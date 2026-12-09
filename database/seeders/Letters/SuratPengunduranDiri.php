@@ -19,7 +19,7 @@ final class SuratPengunduranDiri implements LetterDefinition
             'field_schema' => ['fields' => [
                 ...Fields::placeAndDate(),
                 ...Fields::recipient('Contoh: Bapak/Ibu Direktur', true, 'Nama perusahaan'),
-                Fields::text('nama', 'Nama lengkap', true, 'Contoh: Andi Pratama'),
+                Fields::text('nama', 'Nama lengkap', true, 'Contoh: Andi Pratama', autocomplete: 'name'),
                 Fields::text('jabatan', 'Jabatan', true, 'Contoh: Staf Administrasi'),
                 Fields::text('nomor_induk', 'NIP atau nomor induk karyawan', false, null, 'Boleh dikosongkan.', 30),
                 Fields::date('tanggal_efektif', 'Tanggal efektif berhenti', true, null, 'Hari terakhir bekerja atau tanggal pengunduran diri berlaku.', 'after_or_equal:tanggal_surat'),

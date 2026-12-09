@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Models\LetterCategory;
 use App\Models\LetterType;
+use App\Services\Performance\PageCache;
 use App\Services\Seo\SitemapBuilder;
 use Illuminate\Http\Response;
 
@@ -15,7 +16,14 @@ use Illuminate\Http\Response;
  */
 class SitemapController extends Controller
 {
-    public function __invoke(SitemapBuilder $builder): Response
+    public function __invoke(SitemapBuilder $builder, PageCache $cache): Response
+    {
+        $xml = $cache->remember('sitemap:'.request()->getHost(), 3600, fn () => $this->xml($builder));
+
+        return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+    }
+
+    private function xml(SitemapBuilder $builder): string
     {
         $types = LetterType::query()->published()->orderBy('slug')->get(['id', 'slug', 'category_id', 'updated_at']);
 
@@ -40,8 +48,6 @@ class SitemapController extends Controller
             $entries[] = ['loc' => route($page)];
         }
 
-        return response($builder->build($entries), 200, [
-            'Content-Type' => 'application/xml; charset=UTF-8',
-        ]);
+        return $builder->build($entries);
     }
 }

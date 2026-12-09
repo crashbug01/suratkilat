@@ -98,7 +98,7 @@ it('mengembalikan 404 untuk surat yang tidak terbit atau tidak ada', function ()
 });
 
 it('hanya menerima metode POST untuk unduhan', function () {
-    $this->get('/surat-izin-sakit/pdf')->assertNotFound();
+    $this->get('/surat-izin-sakit/pdf')->assertStatus(405);
 });
 
 it('membatasi unduhan sepuluh kali per menit per IP dan menampilkan halaman ramah', function () {

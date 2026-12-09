@@ -10,6 +10,7 @@
     Satu field formulir dari FieldDefinition. Nilai terhubung ke properti Livewire "data.{key}".
     Atribut name="data[key]" membuat browser ikut mengirim nilai terkini saat form unduh PDF dikirim,
     sehingga isian yang baru diketik dan belum sempat disinkronkan ke server tetap terbawa.
+    maxlength, inputmode (papan ketik ponsel), dan autocomplete (WCAG 1.3.5) diturunkan dari skema.
     Teks dan textarea memakai debounce agar pratinjau tidak membebani server; tanggal dan
     pilihan langsung dikirim saat berubah.
 --}}
@@ -23,6 +24,8 @@
 
     @if ($field->type === FieldType::Textarea)
         <textarea id="{{ $id }}" name="data[{{ $field->key }}]" rows="4"
+                  @if ($field->maxLength()) maxlength="{{ $field->maxLength() }}" @endif
+                  @if ($field->autocomplete) autocomplete="{{ $field->autocomplete }}" @endif
                   wire:model.live.debounce.400ms="{{ $path }}"
                   class="textarea w-full {{ $hasError ? 'textarea-error' : '' }}"
                   placeholder="{{ $field->placeholder }}"
@@ -43,13 +46,17 @@
         </select>
     @elseif ($field->type === FieldType::Date)
         <input id="{{ $id }}" name="data[{{ $field->key }}]" type="date"
+               @if ($field->autocomplete) autocomplete="{{ $field->autocomplete }}" @endif
                wire:model.live="{{ $path }}"
                class="input min-h-11 w-full {{ $hasError ? 'input-error' : '' }}"
                aria-required="{{ $field->required ? 'true' : 'false' }}"
                aria-invalid="{{ $hasError ? 'true' : 'false' }}"
                @if ($describedBy !== '') aria-describedby="{{ $describedBy }}" @endif>
     @else
-        <input id="{{ $id }}" name="data[{{ $field->key }}]" type="text" autocomplete="off"
+        <input id="{{ $id }}" name="data[{{ $field->key }}]" type="text"
+               autocomplete="{{ $field->autocomplete ?? 'off' }}"
+               @if ($field->inputMode()) inputmode="{{ $field->inputMode() }}" @endif
+               @if ($field->maxLength()) maxlength="{{ $field->maxLength() }}" @endif
                wire:model.live.debounce.400ms="{{ $path }}"
                class="input min-h-11 w-full {{ $hasError ? 'input-error' : '' }}"
                placeholder="{{ $field->placeholder }}"

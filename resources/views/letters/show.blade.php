@@ -54,10 +54,10 @@
         @endif
 
         {{-- Panduan (Markdown aman: HTML mentah dibuang, tautan tidak aman ditolak). --}}
-        @if ($letterType->guide_content)
+        @if ($guideHtml)
             <section class="prose mt-12 max-w-3xl" aria-labelledby="judul-panduan">
                 <h2 id="judul-panduan">Panduan menulis {{ \Illuminate\Support\Str::lower($letterType->title) }}</h2>
-                {!! \Illuminate\Support\Str::markdown($letterType->guide_content, ['html_input' => 'strip', 'allow_unsafe_links' => false]) !!}
+                {!! $guideHtml !!}
             </section>
         @endif
 

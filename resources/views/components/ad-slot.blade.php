@@ -7,6 +7,6 @@
 @if (filled(config('site.adsense.client')) && filled(config('site.adsense.slot_content')))
     <aside aria-label="Iklan" data-ad-container data-ad-slot-id="{{ config('site.adsense.slot_content') }}"
            class="my-10 min-h-[280px] overflow-hidden text-center">
-        <p class="mb-1 text-xs uppercase tracking-wide text-base-content/50">Iklan</p>
+        <p class="mb-1 text-xs uppercase tracking-wide text-base-content/70">Iklan</p>
     </aside>
 @endif

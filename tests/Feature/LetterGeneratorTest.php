@@ -105,7 +105,7 @@ it('menyediakan teks salin setelah isian lengkap', function () {
     letterGenerator($this->type)
         ->set('data', SuratIzinSakit::sample())
         ->assertSee('data-text="Bandung, 18 November 2026', false)
-        ->assertSee('Surat siap disalin.')
+        ->assertSee('Surat siap disalin atau diunduh.')
         ->assertDontSee('Lengkapi kolom wajib');
 });
 

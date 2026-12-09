@@ -16,7 +16,7 @@ use DateTimeInterface;
  * Bentuk skema:
  *   {"fields": [
  *     {"key": "nama", "label": "Nama lengkap", "type": "text", "rules": "required|max:100",
- *      "default": null, "help": "...", "placeholder": "...", "options": {"ya": "Ya"}}
+ *      "default": null, "help": "...", "placeholder": "...", "options": {"ya": "Ya"}, "autocomplete": "name"}
  *   ]}
  */
 final class FieldSchemaBuilder
@@ -25,6 +25,15 @@ final class FieldSchemaBuilder
 
     /** Kata yang dipakai sintaks template dan tidak boleh menjadi key field. */
     private const RESERVED_KEYS = ['else'];
+
+    /**
+     * Token autocomplete yang diizinkan (WCAG 1.3.5, Identify Input Purpose). Hanya pakai untuk data
+     * milik pengisi sendiri; untuk data orang lain biarkan kosong (diperlakukan "off").
+     */
+    private const AUTOCOMPLETE_TOKENS = [
+        'off', 'name', 'given-name', 'family-name', 'email', 'tel', 'street-address', 'address-line1',
+        'postal-code', 'organization', 'organization-title', 'bday',
+    ];
 
     private const OPTION_VALUE_PATTERN = '/^[A-Za-z0-9_-]+$/';
 
@@ -84,6 +93,11 @@ final class FieldSchemaBuilder
                 throw new InvalidFieldSchemaException("Field \"{$key}\": default harus berupa teks.");
             }
 
+            $autocomplete = $field['autocomplete'] ?? null;
+            if ($autocomplete !== null && (! is_string($autocomplete) || ! in_array($autocomplete, self::AUTOCOMPLETE_TOKENS, true))) {
+                throw new InvalidFieldSchemaException("Field \"{$key}\": autocomplete tidak dikenal.");
+            }
+
             $definitions[] = new FieldDefinition(
                 key: $key,
                 label: trim($label),
@@ -94,6 +108,7 @@ final class FieldSchemaBuilder
                 help: isset($field['help']) ? (string) $field['help'] : null,
                 placeholder: isset($field['placeholder']) ? (string) $field['placeholder'] : null,
                 options: $options,
+                autocomplete: $autocomplete,
             );
         }
 

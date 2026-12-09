@@ -25,6 +25,12 @@ use Livewire\Component;
  *
  * Catatan nama: Livewire memanggil method rules(), messages(), dan validationAttributes()
  * secara otomatis bila ada, jadi helper di sini sengaja diberi nama lain.
+ *
+ * @property-read LetterType $letterType
+ * @property-read list<FieldDefinition> $fields
+ * @property-read RenderedLetter|null $previewLetter
+ * @property-read bool $isComplete
+ * @property-read string $copyText
  */
 class LetterGenerator extends Component
 {

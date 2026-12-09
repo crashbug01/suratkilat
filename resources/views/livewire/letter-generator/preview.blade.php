@@ -1,4 +1,4 @@
-<h2 class="mb-3 text-lg font-semibold">Pratinjau surat</h2>
+<h2 id="judul-pratinjau" class="mb-3 text-lg font-semibold">Pratinjau surat</h2>
 
 @if ($this->previewLetter)
     {{-- Kelas .paper (resources/css/app.css) memberi tampilan kertas A4. --}}

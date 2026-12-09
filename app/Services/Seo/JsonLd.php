@@ -21,7 +21,7 @@ final class JsonLd
     public function breadcrumbs(array $items): array
     {
         $list = [];
-        foreach (array_values($items) as $index => $item) {
+        foreach ($items as $index => $item) {
             $element = [
                 '@type' => 'ListItem',
                 'position' => $index + 1,
@@ -56,7 +56,7 @@ final class JsonLd
                     '@type' => 'Answer',
                     'text' => $faq['answer'],
                 ],
-            ], array_values($faqs)),
+            ], $faqs),
         ];
     }
 

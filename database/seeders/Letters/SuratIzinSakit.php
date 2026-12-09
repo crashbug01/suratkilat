@@ -59,6 +59,7 @@ final class SuratIzinSakit implements LetterDefinition
                         'label' => 'Nama lengkap',
                         'type' => 'text',
                         'rules' => 'required|max:100',
+                        'autocomplete' => 'name',
                         'placeholder' => 'Contoh: Rina Maharani',
                     ],
                     [

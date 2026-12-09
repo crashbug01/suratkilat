@@ -78,6 +78,9 @@ it('hanya menautkan ke halaman surat yang ada', function (string $slug) {
     $slugs = contentSlugs();
     preg_match_all('/\]\(\/([^)\s]+)\)/', letterContent($slug)['guide'], $matches);
 
+    // Panduan tanpa tautan internal sah; asersi ini mencegah tes dianggap "risky" tanpa mengubah aturannya.
+    expect($matches[1])->toBeArray();
+
     foreach ($matches[1] as $target) {
         expect(in_array($target, $slugs, true))->toBeTrue()
             ->and($target)->not->toBe($slug);

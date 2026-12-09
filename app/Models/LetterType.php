@@ -13,6 +13,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property array<string, mixed>|null $field_schema
+ * @property array<string, mixed>|null $format_options
+ * @property bool $is_published
+ */
 class LetterType extends Model
 {
     /** @use HasFactory<LetterTypeFactory> */
@@ -65,7 +70,7 @@ class LetterType extends Model
      */
     public function relatedLetters(int $limit = 4): Collection
     {
-        $same = static::query()
+        $same = self::query()
             ->published()
             ->where('category_id', $this->category_id)
             ->whereKeyNot($this->getKey())
@@ -77,7 +82,7 @@ class LetterType extends Model
             return $same;
         }
 
-        $others = static::query()
+        $others = self::query()
             ->published()
             ->where('category_id', '!=', $this->category_id)
             ->orderBy('title')

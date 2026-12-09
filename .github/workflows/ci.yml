@@ -40,10 +40,19 @@ jobs:
       - name: Pasang dependensi PHP
         run: composer install --no-interaction --prefer-dist --no-progress
 
+      - name: Audit keamanan dependensi PHP
+        run: composer audit
+
       - name: Pasang dan bangun aset
         run: |
           npm ci
           npm run build
+
+      - name: Audit keamanan dependensi JavaScript (produksi)
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Uji JavaScript (persetujuan cookie, aksi, kontras tema)
+        run: npm run test:js
 
       - name: Siapkan environment
         run: |
