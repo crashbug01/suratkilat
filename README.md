@@ -131,7 +131,7 @@ docs/                      ADR, panduan harian, contoh hasil PDF, contoh konfigu
 Prasyarat: PHP 8.3 atau lebih baru, Composer, dan Node.js (disarankan versi LTS).
 
 ```bash
-git clone https://github.com/username-anda/suratkilat.git
+git clone https://github.com/crashbug01/suratkilat.git
 cd suratkilat
 
 composer setup                 # install dependensi, salin .env, buat key, migrasi, build aset
