@@ -1,10 +1,13 @@
 <p align="center"><img src="docs/assets/banner.svg" width="100%" alt="SuratKilat: pembuat surat resmi berbahasa Indonesia"></p>
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+<p align="center">
+<a href="https://github.com/crashbug01/suratkilat/actions"><img src="https://github.com/crashbug01/suratkilat/actions/workflows/ci.yml/badge.svg" alt="Build Status"></a>
+<a href="https://github.com/crashbug01/suratkilat/commits/main"><img src="https://img.shields.io/github/last-commit/crashbug01/suratkilat" alt="Last Commit"></a>
+<a href="https://github.com/crashbug01/suratkilat/stargazers"><img src="https://img.shields.io/github/stars/crashbug01/suratkilat?style=flat" alt="Stars"></a>
+<img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white" alt="PHP 8.3+">
+<img src="https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white" alt="Laravel 13">
+<a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/license-MIT-green" alt="License MIT"></a>
 </p>
 
 <p align="center">
