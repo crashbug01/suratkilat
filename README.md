@@ -2,7 +2,6 @@
 
 <p align="center">
 <p align="center">
-<a href="https://github.com/crashbug01/suratkilat/actions"><img src="https://github.com/crashbug01/suratkilat/actions/workflows/ci.yml/badge.svg" alt="Build Status"></a>
 <a href="https://github.com/crashbug01/suratkilat/commits/main"><img src="https://img.shields.io/github/last-commit/crashbug01/suratkilat" alt="Last Commit"></a>
 <a href="https://github.com/crashbug01/suratkilat/stargazers"><img src="https://img.shields.io/github/stars/crashbug01/suratkilat?style=flat" alt="Stars"></a>
 <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white" alt="PHP 8.3+">
