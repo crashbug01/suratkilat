@@ -2,6 +2,8 @@
 
 <p align="center">
 <p align="center">
+<a href="README.md"><img src="https://img.shields.io/badge/Bahasa_Indonesia-aktif-2563eb?style=for-the-badge" alt="Bahasa Indonesia"></a>
+<a href="README.en.md"><img src="https://img.shields.io/badge/English-switch-lightgrey?style=for-the-badge" alt="English"></a>
 <a href="https://github.com/crashbug01/suratkilat/commits/main"><img src="https://img.shields.io/github/last-commit/crashbug01/suratkilat" alt="Last Commit"></a>
 <a href="https://github.com/crashbug01/suratkilat/stargazers"><img src="https://img.shields.io/github/stars/crashbug01/suratkilat?style=flat" alt="Stars"></a>
 <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white" alt="PHP 8.3+">
