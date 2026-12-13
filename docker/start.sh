@@ -9,8 +9,10 @@ sed -ri "s/^Listen .*/Listen ${PORT}/" /etc/apache2/ports.conf
 sed -ri "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${PORT}>/" /etc/apache2/sites-available/000-default.conf
 
 # Siapkan database (aman dijalankan berulang)
-php artisan migrate --force
-php artisan db:seed --force
+if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
+    php artisan migrate --force
+    php artisan db:seed --force
+fi
 
 php artisan config:cache
 php artisan route:cache
